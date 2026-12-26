@@ -1,0 +1,49 @@
+{
+	"geode": "4.3.1",
+	"gd": {
+		"win": "2.2074",
+		"android": "2.2074",
+		"mac": "2.2074",
+		"ios": "2.2074"
+	},
+	"id": "carbonate.mod",
+	"name": "Carbonate",
+	"version": "1.0.0",
+	"developer": "You",
+	"description": "Noclip, Speedhack, Hitboxes, Macro Bot",
+	"settings": {
+		"noclip": {
+			"name": "Noclip",
+			"type": "bool",
+			"default": false
+		},
+		"speedhack": {
+			"name": "Speedhack",
+			"type": "bool",
+			"default": false
+		},
+		"speed-value": {
+			"name": "Speed Value",
+			"type": "float",
+			"default": 1.0,
+			"min": 0.1,
+			"max": 5.0,
+			"control": { "slider": true }
+		},
+		"show-hitboxes": {
+			"name": "Show Hitboxes",
+			"type": "bool",
+			"default": false
+		},
+		"macro-record": {
+			"name": "Record Macro",
+			"type": "bool",
+			"default": false
+		},
+		"macro-play": {
+			"name": "Play Macro",
+			"type": "bool",
+			"default": false
+		}
+	}
+}
