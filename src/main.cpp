@@ -38,26 +38,16 @@ class $modify(PlayLayer) {
         PlayLayer::destroyPlayer(player, object);
     }
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects))
-            return false;
-
-        loadSettings();
-        g_currentFrame = 0;
-        g_macroIndex = 0;
-
-        if (g_recording) {
-            g_macro.clear();
-            log::info("Carbonate: Recording started");
-        }
-        return true;
-    }
-
     void resetLevel() {
         PlayLayer::resetLevel();
         g_currentFrame = 0;
         g_macroIndex = 0;
         loadSettings();
+
+        if (g_recording) {
+            g_macro.clear();
+            log::info("Carbonate: Recording started");
+        }
     }
 };
 
@@ -69,7 +59,11 @@ class $modify(GJBaseGameLayer) {
         if (g_speedhack) realDt *= g_speedValue;
 
         GJBaseGameLayer::update(realDt);
-        this->m_isDebugDrawEnabled = g_showHitboxes;
+
+        if (g_showHitboxes) {
+            this->m_debugDrawNode->setVisible(true);
+        }
+
         g_currentFrame++;
     }
 
@@ -84,7 +78,7 @@ class $modify(GJBaseGameLayer) {
         GJBaseGameLayer::handleButton(down, button, isPlayer1);
     }
 
-    void processCommands(float dt) {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         if (g_playing && !g_macro.empty()) {
             while (g_macroIndex < g_macro.size() && g_macro[g_macroIndex].frame <= g_currentFrame) {
                 auto& inp = g_macro[g_macroIndex];
@@ -92,6 +86,6 @@ class $modify(GJBaseGameLayer) {
                 g_macroIndex++;
             }
         }
-        GJBaseGameLayer::processCommands(dt);
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
     }
 };
